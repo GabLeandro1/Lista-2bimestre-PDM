@@ -1,5 +1,4 @@
 package com.example.lista
-
 import android.os.Bundle
 import android.util.Log
 import android.widget.*
@@ -31,7 +30,7 @@ class MainActivity : AppCompatActivity() {
         tvResult = findViewById(R.id.tvResult)
         btnSubmit = findViewById(R.id.btnSubmit)
 
-        database = FirebaseDatabase.getInstance("https://lista-f9f22-default-rtdb.firebaseio.com")
+        database = FirebaseDatabase.getInstance("https://lista1-dce84de1-default-rtdb.firebaseio.com") 
         enqueteRef = database.getReference("enquetes/enquete1")
 
         carregarEnquete()
@@ -75,8 +74,15 @@ class MainActivity : AppCompatActivity() {
             }
 
             override fun onCancelled(error: DatabaseError) {
-                Toast.makeText(this@MainActivity, "Erro ao carregar dados", Toast.LENGTH_SHORT).show()
-                Log.e("Firebase", "Erro: ${error.message}")
+                Toast.makeText(
+                    this@MainActivity,
+                    "Erro: ${error.message}",
+                    Toast.LENGTH_LONG
+                ).show()
+
+                Log.e("Firebase", "Código: ${error.code}")
+                Log.e("Firebase", "Mensagem: ${error.message}")
+                Log.e("Firebase", "Detalhes: ${error.details}")
             }
         })
     }
